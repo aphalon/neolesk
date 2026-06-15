@@ -49,6 +49,10 @@ export default defineConfig({
         __APP_VERSION__: JSON.stringify(pkg.version),
         __GIT_HASH__: JSON.stringify(gitHash),
         __KROKI_ENGINE_URL__: JSON.stringify(process.env.NEOLESK_KROKI_ENGINE || 'https://kroki.io/'),
+        // Comma-separated whitelist of diagram type keys to show in the UI.
+        // When empty/unset the app auto-probes the Kroki /health endpoint instead.
+        // Example: NEOLESK_DIAGRAM_TYPES=mermaid,nomnoml,wavedrom,vega,vegalite
+        __DIAGRAM_TYPES_WHITELIST__: JSON.stringify(process.env.NEOLESK_DIAGRAM_TYPES || ''),
     },
     resolve: {
         alias: {

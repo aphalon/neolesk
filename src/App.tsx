@@ -25,6 +25,7 @@ import EditorDrawer from './components/EditorDrawer';
 import { useDebouncedValue } from './hooks/useDebouncedValue';
 import { useSvgRender } from './hooks/useSvgRender';
 import { useWindowWidth } from './hooks/useWindowWidth';
+import { useAvailableDiagramTypes } from './hooks/useAvailableDiagramTypes';
 import { buildExamples, filterExamples } from './utils/examples';
 import {
     configureDiagramLanguages,
@@ -65,6 +66,7 @@ function App(): JSX.Element {
     const [diagramType, setDiagramType] = useState(initialDiagramState.diagramType);
     const [filetype, setFiletype] = useState(initialDiagramState.filetype);
     const [renderUrl, setRenderUrl] = useState(initialDiagramState.renderUrl);
+    const availableDiagramTypes = useAvailableDiagramTypes(diagramTypes, renderUrl);
     const [editorValue, setEditorValue] = useState(initialDiagramState.diagramText);
     const [previewText, setPreviewText] = useState(initialDiagramState.diagramText);
     const [draftsByDiagramType, setDraftsByDiagramType] = useState<Record<string, string>>({
@@ -363,7 +365,7 @@ function App(): JSX.Element {
                             value={diagramType}
                             onChange={(event) => handleDiagramTypeChange(event.target.value)}
                         >
-                            {Object.entries(diagramTypes).map(([value, info]) => (
+                            {Object.entries(availableDiagramTypes).map(([value, info]) => (
                                 <option key={value} value={value}>
                                     {info.name}
                                 </option>
